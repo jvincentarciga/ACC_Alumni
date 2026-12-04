@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ACC Alumni Management System
 
 A web-based alumni records platform for **Aklan Catholic College**, built from the ACC Alumni System blueprint. Alumni register once with a verified email, keep personal details in one place, and maintain a separate record for every education level they completed (Kindergarten through College), including College employment information with a record of when it last changed. The alumni office gets an admin panel for records, reports, messaging, announcements and events.
@@ -407,3 +408,6 @@ Admin → Alumni Records adds **Country**, **City / Municipality** and **ZIP / P
 | `events`             | School/alumni events with schedule, location, image            |
 | `admins`             | Alumni-office accounts                                         |
 | `activity_logs`      | Admin action audit trail                                       |
+=======
+# ACC_Alumni
+>>>>>>> 929e7a8bf7b59bd40066aeaec418e25190365a3b
