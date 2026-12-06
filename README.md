@@ -407,3 +407,4 @@ Admin → Alumni Records adds **Country**, **City / Municipality** and **ZIP / P
 | `events`             | School/alumni events with schedule, location, image            |
 | `admins`             | Alumni-office accounts                                         |
 | `activity_logs`      | Admin action audit trail                                       |
+# ACC_Alumni
