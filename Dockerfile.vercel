@@ -1,0 +1,42 @@
+
+FROM dunglas/frankenphp:1-php8.4-alpine AS base
+
+WORKDIR /app
+
+# Install MySQL PDO extension
+RUN install-php-extensions pdo_mysql
+
+# Enable production PHP settings
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+
+# Install Composer dependencies
+FROM base AS dependencies
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+RUN apk add --no-cache unzip
+
+COPY composer.json composer.lock ./
+
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --optimize-autoloader
+
+
+# Production container
+FROM base AS runtime
+
+WORKDIR /app
+
+COPY . .
+
+COPY --from=dependencies /app/vendor ./vendor
+
+COPY Caddyfile /etc/caddy/Caddyfile
+
+ENV PORT=80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
