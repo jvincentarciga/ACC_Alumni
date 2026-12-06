@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "acc-alumni",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../public/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acc-alumni",
+      "database_id": "28efe692-ba49-4798-b2f7-c5ad78f78843",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "acc-alumni-files"
+    }
+  ]
+}

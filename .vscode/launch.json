@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open ACC Alumni (localhost:8000)",
+            "url": "http://localhost:8000",
+            "webRoot": "${workspaceFolder}/public"
+        }
+    ]
+}
